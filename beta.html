@@ -265,7 +265,7 @@
         .code:hover { background: rgba(0, 0, 0, 0.05); text-decoration: none; }
         [data-theme="dark"] .code:hover, [data-theme="amoled"] .code:hover { background: rgba(255, 255, 255, 0.1); }
         
-        .code::before { content: "✦"; color: var(--gold-accent); font-size: 0.9em; }
+        .code::before { content: "\2726"; color: var(--gold-accent); font-size: 0.9em; }
         .code.clicked { color: var(--text-secondary); text-decoration: line-through; opacity: 0.7; }
         
         .copy-btn {
@@ -398,7 +398,7 @@
     </div>
 
     <section class="top-section">
-        <span class="bg-emoji emoji-large">✨</span>
+        <span class="bg-emoji emoji-large">&#x2728;</span>
         <h2>About Hoyocodes</h2>
         <p>Hoyocodes provides the latest redemption codes for Hoyoverse games.</p>
         <p>Follow me on <a href="https://github.com/heartlog" target="_blank">GitHub</a> for updates and new features.</p>
@@ -413,7 +413,7 @@
     <div id="content"></div>
 
     <footer>
-        <p>© 2026 heartlog. All rights reserved.</p>
+        <p>&copy; 2026 heartlog. All rights reserved.</p>
         <div class="footer-links">
             <a href="https://github.com/heartlog" target="_blank" class="footer-link"><i class="fab fa-github"></i> My GitHub Profile</a>
             <a href="https://github.com/heartlog/Hoyocodes" target="_blank" class="footer-link"><i class="fas fa-code-branch"></i> Hoyocodes Repo</a>
@@ -470,7 +470,8 @@
             { id: 'hsr', slug: 'starrail', name: 'Honkai: Star Rail', icon: '<i class="fas fa-train"></i>', url: 'https://hsr.hoyoverse.com/gift?code=' },
             { id: 'zzz', slug: 'zenless', name: 'Zenless Zone Zero', icon: '<i class="fas fa-gamepad"></i>', url: 'https://zenless.hoyoverse.com/redemption?code=' },
             { id: 'hi3', slug: 'honkai', name: 'Honkai Impact 3rd', icon: '<i class="fas fa-meteor"></i>', url: '' },
-            { id: 'tot', slug: 'themis', name: 'Tears of Themis', icon: '<i class="fas fa-balance-scale"></i>', url: 'https://tot.hoyoverse.com/gift/?code=' }
+            { id: 'tot', slug: 'themis', name: 'Tears of Themis', icon: '<i class="fas fa-balance-scale"></i>', url: 'https://tot.hoyoverse.com/gift/?code=' },
+            { id: 'petitplanet', slug: 'petitplanet', name: 'Petit Planet', icon: '<i class="fas fa-globe"></i>', url: 'https://planet.hoyoverse.com/ja-jp/redeem?code=' }
         ];
 
         const PALETTE = {
@@ -478,7 +479,8 @@
             'hsr': { light: '#d81b60', dark: '#ff7eb9', amoled: '#ff4da6' },
             'zzz': { light: '#6d28d9', dark: '#a78bfa', amoled: '#c4b5fd' },
             'hi3': { light: '#e65100', dark: '#ff8c00', amoled: '#ffa733' },
-            'tot': { light: '#b8860b', dark: '#d4af37', amoled: '#ffd700' }
+            'tot': { light: '#b8860b', dark: '#d4af37', amoled: '#ffd700' },
+            'petitplanet': { light: '#328f78', dark: '#55c6a8', amoled: '#70dfbf' }
         };
 
         let userGamePrefs = [];
@@ -504,12 +506,27 @@
         });
 
         function loadGamePrefs() {
-            const saved = JSON.parse(localStorage.getItem('userGamePrefs'));
-            if (saved && saved.length === DEFAULT_GAMES.length) {
-                userGamePrefs = saved;
-            } else {
-                userGamePrefs = DEFAULT_GAMES.map(g => ({ id: g.id, visible: true }));
+            const saved = JSON.parse(localStorage.getItem('userGamePrefs') || 'null');
+            const savedIds = new Set();
+            userGamePrefs = [];
+
+            if (Array.isArray(saved)) {
+                saved.forEach(pref => {
+                    if (!pref || typeof pref.id !== 'string' || typeof pref.visible !== 'boolean' ||
+                        savedIds.has(pref.id) || !DEFAULT_GAMES.some(game => game.id === pref.id)) {
+                        return;
+                    }
+
+                    userGamePrefs.push({ id: pref.id, visible: pref.visible });
+                    savedIds.add(pref.id);
+                });
             }
+
+            DEFAULT_GAMES.forEach(game => {
+                if (!savedIds.has(game.id)) {
+                    userGamePrefs.push({ id: game.id, visible: true });
+                }
+            });
         }
 
         function updatePalette(gameId) {
