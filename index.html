@@ -64,7 +64,7 @@
         .code { font-weight: bold; color: var(--accent-color); font-size: 1.1em; display: flex; align-items: center; gap: 8px; letter-spacing: 0.5px; padding: 4px 8px; border-radius: 6px; transition: background 0.2s; } 
         .code:hover { background: rgba(0, 0, 0, 0.05); text-decoration: none; } 
         [data-theme="dark"] .code:hover, [data-theme="amoled"] .code:hover { background: rgba(255, 255, 255, 0.1); } 
-        .code::before { content: "笨ｦ"; color: var(--gold-accent); font-size: 0.9em; } 
+        .code::before { content: "\2726"; color: var(--gold-accent); font-size: 0.9em; } 
         .code.clicked { color: var(--text-secondary); text-decoration: line-through; opacity: 0.7; } 
         .copy-btn { background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1.1em; transition: all 0.2s ease; padding: 5px; display: flex; align-items: center; justify-content: center; } 
         .copy-btn:hover { color: var(--accent-color); transform: scale(1.1); } 
@@ -124,7 +124,7 @@
         <a id="resetSettings"><i class="fas fa-undo"></i> Reset Settings</a> 
     </div> 
     <section class="top-section"> 
-        <span class="bg-emoji emoji-large">笨ｨ</span> 
+        <span class="bg-emoji emoji-large">&#x2728;</span> 
         <h2>About Hoyocodes</h2> 
         <p>Hoyocodes provides the latest redemption codes for Hoyoverse games.</p> 
         <p>Follow me on <a href="https://github.com/heartlog" target="_blank">GitHub</a> for updates and new features.</p> 
@@ -136,7 +136,7 @@
     <div id="tabsContainer" class="tabs-container" style="display: none;"></div> 
     <div id="content"></div> 
     <footer> 
-        <p>ﾂｩ 2026 heartlog. All rights reserved.</p> 
+        <p>&copy; 2026 heartlog. All rights reserved.</p> 
         <div class="footer-links"> 
             <a href="https://github.com/heartlog" target="_blank" class="footer-link"><i class="fab fa-github"></i> My GitHub Profile</a> 
             <a href="https://github.com/heartlog/Hoyocodes" target="_blank" class="footer-link"><i class="fas fa-code-branch"></i> Hoyocodes Repo</a> 
@@ -618,7 +618,7 @@
             description.className = 'description'; 
             let descText = "Free Rewards"; 
             if (Array.isArray(codeData.rewards)) { 
-                descText = codeData.rewards.join(' 窶｢ '); 
+                descText = codeData.rewards.join(' \u2022 '); 
             } else if (codeData.rewards) { 
                 descText = codeData.rewards; 
             } 
