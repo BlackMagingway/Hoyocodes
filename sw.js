@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hoyocodes-cache-v1';
+const CACHE_NAME = 'hoyocodes-cache-v2';
 const ASSETS_TO_CACHE = [
   '/Hoyocodes/',
   '/Hoyocodes/index.html',
@@ -12,6 +12,20 @@ self.addEventListener('install', event => {
       .then(cache => {
         return cache.addAll(ASSETS_TO_CACHE);
       })
+      .then(() => self.skipWaiting())
+  );
+});
+
+// Remove older app caches and take control after activating the updated worker.
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(cacheNames => Promise.all(
+        cacheNames
+          .filter(cacheName => cacheName.startsWith('hoyocodes-cache-') && cacheName !== CACHE_NAME)
+          .map(cacheName => caches.delete(cacheName))
+      ))
+      .then(() => self.clients.claim())
   );
 });
 
